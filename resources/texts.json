@@ -1,0 +1,743 @@
+{
+  "ui": {
+    "en": {
+      "window_title": "What Should I Drink? — Soda Pop Edition",
+      "header_title": "What Should I Drink?",
+      "header_subtitle": "Soda Pop Edition — Rule-Based Expert System (CLIPS)",
+      "question_progress": "Question #{step}",
+      "btn_next": "Next →",
+      "btn_back": "← Back",
+      "btn_restart": "Start Over",
+      "language_label": "Language:",
+      "select_prompt": "Choose an answer:",
+      "no_selection_warning": "Please select an option before continuing.",
+      "result_title": "Recommended Soda Pop",
+      "result_subtitle": "Based on your answers, the expert system recommends:",
+      "category_label": "Category:",
+      "history_title": "Your Answers",
+      "footer_info": "Inference engine: CLIPS (clipspy) | Knowledge base: soda_advisor.clp"
+    },
+    "pl": {
+      "window_title": "Co powinienem wypić? — Soda Pop Edition",
+      "header_title": "Co powinienem wypić?",
+      "header_subtitle": "Soda Pop Edition — Regułowy system ekspercki (CLIPS)",
+      "question_progress": "Pytanie #{step}",
+      "btn_next": "Dalej →",
+      "btn_back": "← Wstecz",
+      "btn_restart": "Od nowa",
+      "language_label": "Język:",
+      "select_prompt": "Wybierz odpowiedź:",
+      "no_selection_warning": "Wybierz jedną z opcji, aby przejść dalej.",
+      "result_title": "Rekomendowane napoje",
+      "result_subtitle": "Na podstawie Twoich odpowiedzi system ekspercki poleca:",
+      "category_label": "Kategoria:",
+      "history_title": "Twoje odpowiedzi",
+      "footer_info": "Silnik wnioskowania: CLIPS (clipspy) | Baza wiedzy: soda_advisor.clp"
+    }
+  },
+  "options": {
+    "yes": {
+      "en": "Yes",
+      "pl": "Tak"
+    },
+    "no": {
+      "en": "No",
+      "pl": "Nie"
+    }
+  },
+  "questions": {
+    "in-mexico": {
+      "en": "Are you in Mexico? (or in a Mexican restaurant?)",
+      "pl": "Czy jesteś w Meksyku (lub w meksykańskiej restauracji)?"
+    },
+    "pwn-noobs": {
+      "en": "Do you PwN nOoBs?",
+      "pl": "Czy „PwNisz nOoBów” (jesteś zapalonym graczem)?"
+    },
+    "on-diet": {
+      "en": "Are you on a diet?",
+      "pl": "Czy jesteś na diecie?"
+    },
+    "ostentatious": {
+      "en": "Are you ostentatious?",
+      "pl": "Czy lubisz się popisywać / być wyszukany?"
+    },
+    "need-boost": {
+      "en": "Do you need a boost?",
+      "pl": "Czy potrzebujesz zastrzyku energii (kofeiny)?"
+    },
+    "animated": {
+      "en": "Are you animated?",
+      "pl": "Czy jesteś postacią z kreskówki?"
+    },
+    "juggalo": {
+      "en": "Are you a juggalo?",
+      "pl": "Czy jesteś Juggalo (fanem Insane Clown Posse)?"
+    },
+    "aftertaste-of-dirt": {
+      "en": "Do you like the aftertaste of dirt?",
+      "pl": "Czy lubisz posmak ziemi?"
+    },
+    "tay-zonday": {
+      "en": "Are you Tay Zonday?",
+      "pl": "Czy jesteś Tayem Zondayem („Chocolate Rain”)?"
+    },
+    "in-brazil": {
+      "en": "Are you in Brazil?",
+      "pl": "Czy jesteś w Brazylii?"
+    },
+    "on-the-dole": {
+      "en": "Are you on the dole?",
+      "pl": "Czy jesteś na zasiłku / szukasz najtańszej opcji?"
+    },
+    "flux-capacitor": {
+      "en": "Have you the flux capacitor?",
+      "pl": "Czy masz kondensator strumienia (cofasz się w czasie)?"
+    },
+    "bubble-gum": {
+      "en": "Do you like drinking bubble gum?",
+      "pl": "Czy lubisz pić płynną gumę balonową?"
+    },
+    "all-nighter": {
+      "en": "Are you pulling an all-nighter?",
+      "pl": "Czy zarywasz właśnie nockę?"
+    },
+    "shopping-at-tesco": {
+      "en": "Are you shopping at Tesco?",
+      "pl": "Czy robisz zakupy w Tesco?"
+    },
+    "at-picnic": {
+      "en": "Are you at a picnic?",
+      "pl": "Czy jesteś na pikniku?"
+    },
+    "can-buy-regional": {
+      "en": "Can you buy regional US sodas? (Pennsylvania Dutch Birch Beer, Moxie, Ale-8-One, Dublin Dr Pepper, Cheerwine)",
+      "pl": "Czy możesz kupić regionalne amerykańskie napoje? (Pennsylvania Dutch Birch Beer, Moxie, Ale-8-One, Dublin Dr Pepper, Cheerwine)"
+    },
+    "tyler-perry": {
+      "en": "Do you enjoy Tyler Perry movies?",
+      "pl": "Czy lubisz filmy Tylera Perry'ego?"
+    },
+    "want-root-beer": {
+      "en": "Do you want root beer?",
+      "pl": "Czy masz ochotę na root beer (piwo korzenne)?"
+    },
+    "care-about-quality": {
+      "en": "Do you care about quality?",
+      "pl": "Czy zależy Ci na wysokiej (rzemieślniczej) jakości?"
+    },
+    "tummy-ache": {
+      "en": "Do you have a tummy ache? (...or are you trying to be classy?)",
+      "pl": "Czy boli Cię brzuch (...albo próbujesz być elegancki)?"
+    },
+    "care-about-hfcs": {
+      "en": "Do you care about HFCS (high-fructose corn syrup)?",
+      "pl": "Czy zwracasz uwagę na syrop glukozowo-fruktozowy (HFCS)?"
+    },
+    "care-about-taste": {
+      "en": "...and taste?",
+      "pl": "...a na smak też?"
+    },
+    "enjoy-cherry": {
+      "en": "Do you enjoy \"cherry\" with your beverage?",
+      "pl": "Czy lubisz nutę „wiśni” w swoim napoju?"
+    },
+    "tolerate-caffeine": {
+      "en": "Can you tolerate caffeine?",
+      "pl": "Czy tolerujesz kofeinę?"
+    },
+    "carry-backpack": {
+      "en": "Do you carry a backpack?",
+      "pl": "Czy nosisz plecak?"
+    },
+    "tastebuds-sing": {
+      "en": "Do you want your tastebuds to sing?",
+      "pl": "Czy chcesz, żeby Twoje kubki smakowe zaśpiewały?"
+    },
+    "simpler-days": {
+      "en": "Do you long for \"the simpler\" days?",
+      "pl": "Czy tęsknisz za „prostszymi” czasami?"
+    }
+  },
+  "categories": {
+    "mexican": {
+      "en": "Mexican Soda",
+      "pl": "Meksykański napój"
+    },
+    "gamer": {
+      "en": "Gamer Fuel",
+      "pl": "Paliwo dla graczy"
+    },
+    "diet-specialty": {
+      "en": "Specialty & Organic Diet Sodas",
+      "pl": "Wyszukane / organiczne napoje dietetyczne"
+    },
+    "diet-caffeine-free": {
+      "en": "Caffeine-Free Diet Sodas",
+      "pl": "Dietetyczne napoje bez kofeiny"
+    },
+    "diet-caffeinated": {
+      "en": "Caffeinated Diet Sodas",
+      "pl": "Dietetyczne napoje z kofeiną"
+    },
+    "animated": {
+      "en": "Cartoon & Animated Classics",
+      "pl": "Napoje ze świata kreskówek"
+    },
+    "juggalo": {
+      "en": "Juggalo Classic",
+      "pl": "Klasyk Juggalo"
+    },
+    "novelty": {
+      "en": "Quirky Novelty Soda",
+      "pl": "Nietypowa ciekawostka"
+    },
+    "brazilian": {
+      "en": "Brazilian Classic",
+      "pl": "Brazylijski klasyk"
+    },
+    "budget": {
+      "en": "Budget / Store-Brand Soda",
+      "pl": "Ekonomiczny napój marketowy"
+    },
+    "retro": {
+      "en": "Discontinued Retro Throwbacks",
+      "pl": "Kultowe napoje retro (z przeszłości)"
+    },
+    "bubble-gum": {
+      "en": "Bubble Gum Flavored Soda",
+      "pl": "Napój o smaku gumy balonowej"
+    },
+    "high-caffeine": {
+      "en": "All-Nighter High-Caffeine Sodas",
+      "pl": "Mocno kofeinowe napoje na nockę"
+    },
+    "uk-specialty": {
+      "en": "UK Specialty Cola",
+      "pl": "Brytyjska cola specjalna"
+    },
+    "picnic": {
+      "en": "Picnic Refreshers",
+      "pl": "Napoje piknikowe"
+    },
+    "regional": {
+      "en": "Regional US Cult Classics",
+      "pl": "Regionalne amerykańskie klasyki"
+    },
+    "fruity": {
+      "en": "Bold Fruity Sodas",
+      "pl": "Mocno owocowe napoje"
+    },
+    "root-beer-standard": {
+      "en": "Classic Mainstream Root Beer",
+      "pl": "Klasyczne piwo korzenne (Root Beer)"
+    },
+    "root-beer-craft": {
+      "en": "Craft & Gourmet Root Beer",
+      "pl": "Rzemieślnicze piwo korzenne (Craft Root Beer)"
+    },
+    "ginger-ale": {
+      "en": "Soothing & Classy Ginger Ale",
+      "pl": "Imbirowe Ginger Ale"
+    },
+    "cane-sugar-mainstream": {
+      "en": "HFCS-Free Mainstream Sodas",
+      "pl": "Popularne napoje bez HFCS (na cukrze trzcinowym)"
+    },
+    "cane-sugar-craft": {
+      "en": "HFCS-Free Craft & Glass-Bottle Sodas",
+      "pl": "Rzemieślnicze napoje bez HFCS w szkle"
+    },
+    "cherry": {
+      "en": "Cherry-Flavored Sodas",
+      "pl": "Napoje o smaku wiśniowym"
+    },
+    "caffeine-free": {
+      "en": "Caffeine-Free Crisp Sodas",
+      "pl": "Orzeźwiające napoje bez kofeiny"
+    },
+    "backpack": {
+      "en": "Youth & Campus Favorites",
+      "pl": "Ulubieńcy młodzieży i studentów"
+    },
+    "fountain-classic": {
+      "en": "Fountain Classics",
+      "pl": "Klasyki z dystrybutora (Fountain Classics)"
+    },
+    "classic": {
+      "en": "Timeless Old-School Classics",
+      "pl": "Ponadczasowe klasyki dawnych lat"
+    },
+    "modern-classic": {
+      "en": "Everyday Favorites",
+      "pl": "Współczesne klasyki"
+    }
+  },
+  "drinks": {
+    "jarritos": {
+      "name": "Jarritos",
+      "en": "Iconic Mexican fruit-flavored sodas in glass bottles.",
+      "pl": "Kultowe meksykańskie napoje owocowe w szklanych butelkach."
+    },
+    "mountain-dew-code-red": {
+      "name": "Mountain Dew Code Red",
+      "en": "Cherry-flavored citrus soda favored by late-night gamers.",
+      "pl": "Wiśniowo-cytrusowy Mountain Dew, klasyk nocnego grania."
+    },
+    "bawls-guarana": {
+      "name": "Bawls Guarana",
+      "en": "High-caffeine guarana soda in the iconic bumpy blue bottle.",
+      "pl": "Mocno kofeinowy napój z guaraną w słynnej niebieskiej butelce."
+    },
+    "jolt-cola": {
+      "name": "Jolt Cola",
+      "en": "All the sugar and twice the caffeine.",
+      "pl": "Cały cukier i podwójna dawka kofeiny."
+    },
+    "mello-yello": {
+      "name": "Mello Yello",
+      "en": "Smooth, caffeinated citrus soda.",
+      "pl": "Łagodny, cytrusowy napój z kofeiną."
+    },
+    "diet-rite": {
+      "name": "Diet Rite",
+      "en": "Zero-calorie, zero-sodium cola sweetened with Splenda.",
+      "pl": "Dietetyczna cola bez kalorii i bez sodu."
+    },
+    "zevia": {
+      "name": "Zevia",
+      "en": "Zero-calorie soda naturally sweetened with stevia.",
+      "pl": "Bezkaloryczny napój słodzony naturalną stewią."
+    },
+    "blue-sky-organic": {
+      "name": "Blue Sky Organic Soda",
+      "en": "Certified organic root beer with no artificial preservatives.",
+      "pl": "Certyfikowany organiczny napój bez sztucznych konserwantów."
+    },
+    "diet-hansens": {
+      "name": "Diet Hansen's Soda",
+      "en": "Calorie-free natural ginger ale with Splenda.",
+      "pl": "Bezkaloryczne naturalne ginger ale."
+    },
+    "diet-barqs": {
+      "name": "Diet Barq's Root Beer",
+      "en": "Caffeine-free diet root beer with a crisp bite.",
+      "pl": "Dietetyczne piwo korzenne bez kofeiny."
+    },
+    "fresca": {
+      "name": "Fresca",
+      "en": "Zero-calorie sparkling citrus soda.",
+      "pl": "Bezkaloryczny, gazowany napój cytrusowo-grejpfrutowy."
+    },
+    "diet-aw": {
+      "name": "Diet A&W Root Beer",
+      "en": "Creamy, vanilla-forward diet root beer without caffeine.",
+      "pl": "Kremowe, waniliowe dietetyczne root beer bez kofeiny."
+    },
+    "diet-7up-cherry": {
+      "name": "Diet 7UP Cherry",
+      "en": "Crisp lemon-lime soda with a splash of cherry and zero calories.",
+      "pl": "Orzeźwiający napój cytrynowo-limonkowy z nutą wiśni bez kalorii."
+    },
+    "sprite-zero": {
+      "name": "Sprite Zero",
+      "en": "Sugar-free, caffeine-free lemon-lime classic.",
+      "pl": "Klasyczny cytrynowo-limonkowy Sprite bez cukru i kofeiny."
+    },
+    "diet-coke-lime": {
+      "name": "Diet Coke with Lime",
+      "en": "Caffeinated Diet Coke with a zesty lime twist.",
+      "pl": "Dietetyczna Coca-Cola z kofeiną i rześką limonką."
+    },
+    "diet-coke-cherry": {
+      "name": "Diet Coke Cherry",
+      "en": "Diet Coke boosted with sweet cherry flavor.",
+      "pl": "Dietetyczna Coca-Cola o smaku wiśniowym."
+    },
+    "diet-dr-pepper": {
+      "name": "Diet Dr Pepper",
+      "en": "23 signature flavors with zero calories and a caffeine kick.",
+      "pl": "23 kultowe smaki Dr Peppera bez kalorii, z kofeiną."
+    },
+    "diet-pepsi": {
+      "name": "Diet Pepsi",
+      "en": "Light, crisp, caffeinated diet cola.",
+      "pl": "Lekka, dietetyczna cola z kofeiną."
+    },
+    "coca-cola-zero": {
+      "name": "Coca-Cola Zero",
+      "en": "Classic Coke taste with zero sugar and full caffeine.",
+      "pl": "Smak klasycznej Coli bez cukru, z pełną dawką kofeiny."
+    },
+    "cactus-cooler": {
+      "name": "Cactus Cooler",
+      "en": "Orange-pineapple soda famously seen in cartoons and pop culture.",
+      "pl": "Pomarańczowo-ananasowy napój znany z kreskówek i popkultury."
+    },
+    "buzz-cola": {
+      "name": "Buzz Cola",
+      "en": "The fictional cola of choice in Springfield (The Simpsons).",
+      "pl": "Fikcyjna cola ze Springfield (The Simpsons)."
+    },
+    "slurm": {
+      "name": "Slurm",
+      "en": "Highly addictive glowing soda from Futurama!",
+      "pl": "Wysoce uzależniający, świecący napój z Futuramy!"
+    },
+    "faygo": {
+      "name": "Faygo (Rock & Rye)",
+      "en": "Detroit's beloved budget soda, legendary among Juggalos.",
+      "pl": "Kultowy napój z Detroit, nieodłączny symbol społeczności Juggalo."
+    },
+    "diet-pepsi-jazz": {
+      "name": "Diet Pepsi Jazz",
+      "en": "Unusual dessert-flavored diet colas (Caramel Cream, Strawberries & Cream).",
+      "pl": "Nietypowe, deserowe warianty Diet Pepsi."
+    },
+    "cherry-chocolate-diet-dr-pepper": {
+      "name": "Cherry Chocolate Diet Dr Pepper",
+      "en": "Limited-edition soda immortalized by Tay Zonday's \"Cherry Chocolate Rain\".",
+      "pl": "Limitowana edycja uwieczniona przez Taya Zondaya w „Cherry Chocolate Rain”."
+    },
+    "guarana-antarctica": {
+      "name": "Guaraná Antarctica",
+      "en": "Brazil's iconic sweet and refreshing guarana-berry soda.",
+      "pl": "Kultowy brazylijski napój z owoców guarany."
+    },
+    "generic-store-soda": {
+      "name": "Generic / Store-Brand Soda",
+      "en": "No-frills supermarket soda in Lemonade, Orange, Strawberry, or Peach.",
+      "pl": "Najtańszy napój marki własnej (cytrynowy, pomarańczowy, truskawkowy lub brzoskwiniowy)."
+    },
+    "tab": {
+      "name": "TaB",
+      "en": "Retro 1960s–80s pink-can diet cola.",
+      "pl": "Kultowa różowa cola z lat 60.–80."
+    },
+    "hubba-bubba-soda": {
+      "name": "Hubba Bubba Soda",
+      "en": "Late-1980s bubblegum-flavored soda time capsule.",
+      "pl": "Napój o smaku gumy balonowej z końca lat 80."
+    },
+    "crystal-pepsi": {
+      "name": "Crystal Pepsi",
+      "en": "The famous 1990s clear, caffeine-free cola.",
+      "pl": "Słynna przezroczysta Pepsi z lat 90."
+    },
+    "coca-cola-blak": {
+      "name": "Coca-Cola BlāK",
+      "en": "Discontinued mid-2000s coffee-infused cola.",
+      "pl": "Wycofana kawowa Coca-Cola z połowy lat 2000."
+    },
+    "inca-kola": {
+      "name": "Inca Kola",
+      "en": "Peru's bright yellow lemon-verbena soda that tastes like bubble gum.",
+      "pl": "Peruwiański jaskrawożółty napój o smaku gumy balonowej."
+    },
+    "vault": {
+      "name": "Vault",
+      "en": "High-energy citrus soda: \"Drinks like a soda, kicks like an energy drink.\"",
+      "pl": "Cytrusowy napój z potężnym kopem energetycznym."
+    },
+    "pepsi-max": {
+      "name": "Pepsi Max",
+      "en": "Zero-sugar cola loaded with extra caffeine.",
+      "pl": "Cola bez cukru z podwyższoną dawką kofeiny."
+    },
+    "red-bull-cola": {
+      "name": "Red Bull Simply Cola",
+      "en": "Natural herbal cola from Red Bull with real kola nut caffeine.",
+      "pl": "Ziołowa cola od Red Bulla z naturalną kofeiną."
+    },
+    "josta": {
+      "name": "Josta",
+      "en": "Cult 90s guarana-powered energy soda.",
+      "pl": "Kultowy energetyczny napój z guaraną z lat 90."
+    },
+    "qibla-cola": {
+      "name": "Qibla Cola",
+      "en": "UK-based alternative cola once stocked in British supermarkets.",
+      "pl": "Brytyjska alternatywna cola dostępna w tamtejszych marketach."
+    },
+    "country-time-lemonade": {
+      "name": "Country Time Lemonade",
+      "en": "Classic sweet summer picnic lemonade.",
+      "pl": "Klasyczna letnia lemoniada piknikowa."
+    },
+    "squirt": {
+      "name": "Squirt",
+      "en": "Crisp, caffeine-free grapefruit citrus soda.",
+      "pl": "Orzeźwiający napój grejpfrutowy bez kofeiny."
+    },
+    "dads-root-beer": {
+      "name": "Dad's Root Beer",
+      "en": "Old-fashioned family-picnic root beer.",
+      "pl": "Tradycyjne piwo korzenne w sam raz na rodzinny piknik."
+    },
+    "sunkist": {
+      "name": "Sunkist Orange",
+      "en": "Bright, sweet orange soda with a touch of caffeine.",
+      "pl": "Słodki, wyrazisty napój pomarańczowy."
+    },
+    "pennsylvania-dutch-birch-beer": {
+      "name": "Pennsylvania Dutch Birch Beer",
+      "en": "Crisp wintergreen-spiced birch beer from the Mid-Atlantic.",
+      "pl": "Regionalne piwo brzozowe z nutą golterii z Pensylwanii."
+    },
+    "moxie": {
+      "name": "Moxie",
+      "en": "New England's iconic bittersweet gentian-root soda.",
+      "pl": "Kultowy gorzko-słodki napój z Nowej Anglii."
+    },
+    "ale-8-one": {
+      "name": "Ale-8-One",
+      "en": "Kentucky's beloved ginger-citrus craft soda.",
+      "pl": "Uwielbiany w Kentucky imbirowo-cytrusowy napój regionalny."
+    },
+    "dublin-dr-pepper": {
+      "name": "Dublin Dr Pepper",
+      "en": "Legendary Texas Dr Pepper made with pure Imperial cane sugar.",
+      "pl": "Legendarny teksański Dr Pepper na czystym cukrze trzcinowym."
+    },
+    "cheerwine": {
+      "name": "Cheerwine",
+      "en": "North Carolina's famously bubbly wild-cherry soda.",
+      "pl": "Słynny mocno gazowany napój o smaku dzikiej wiśni z Karoliny Północnej."
+    },
+    "welchs-grape": {
+      "name": "Welch's Grape Soda",
+      "en": "Rich, sweet Concord grape soda.",
+      "pl": "Intensywnie słodki napój winogronowy."
+    },
+    "fanta-grape": {
+      "name": "Fanta Grape",
+      "en": "Bold, fizzy purple grape soda.",
+      "pl": "Mocno gazowana winogronowa Fanta."
+    },
+    "big-red": {
+      "name": "Big Red",
+      "en": "Sweet red cream soda with a hint of citrus and vanilla.",
+      "pl": "Słodki czerwony napój typu cream soda."
+    },
+    "orange-crush": {
+      "name": "Orange Crush",
+      "en": "Classic sweet and bubbly orange soda.",
+      "pl": "Klasyczny, słodki napój pomarańczowy."
+    },
+    "hawaiian-punch": {
+      "name": "Hawaiian Punch",
+      "en": "Bold tropical fruit punch flavor.",
+      "pl": "Wyrazisty poncz owocowy o tropikalnym smaku."
+    },
+    "fanta-orange": {
+      "name": "Fanta Orange",
+      "en": "Bright, classic orange soda.",
+      "pl": "Klasyczna pomarańczowa Fanta."
+    },
+    "aw-root-beer": {
+      "name": "A&W Root Beer",
+      "en": "Smooth, creamy vanilla root beer classic.",
+      "pl": "Łagodne, kremowe piwo korzenne z nutą wanilii."
+    },
+    "barqs-root-beer": {
+      "name": "Barq's Root Beer",
+      "en": "Root beer with a sharper bite and a kick of caffeine.",
+      "pl": "Piwo korzenne o ostrzejszym smaku i z kofeiną."
+    },
+    "mug-root-beer": {
+      "name": "Mug Root Beer",
+      "en": "Foamy, sweet, caffeine-free mainstream root beer.",
+      "pl": "Pieniste, słodkie piwo korzenne bez kofeiny."
+    },
+    "virgils-root-beer": {
+      "name": "Virgil's Root Beer",
+      "en": "Micro-brewed gourmet root beer spiced with herbs and cane sugar.",
+      "pl": "Rzemieślnicze piwo korzenne warzone z ziół i cukru trzcinowego."
+    },
+    "dr-browns-root-beer": {
+      "name": "Dr. Brown's Root Beer",
+      "en": "New York deli classic with rich, smooth flavor.",
+      "pl": "Nowojorski klasyk delikatesowy o bogatym smaku."
+    },
+    "abita-root-beer": {
+      "name": "Abita Root Beer",
+      "en": "Louisiana craft root beer brewed with spring water and cane sugar.",
+      "pl": "Rzemieślnicze piwo korzenne z Luizjany na cukrze trzcinowym."
+    },
+    "thomas-kemper-root-beer": {
+      "name": "Thomas Kemper Root Beer",
+      "en": "Pacific Northwest craft root beer sweetened with pure honey.",
+      "pl": "Rzemieślnicze piwo korzenne z dodatkiem naturalnego miodu."
+    },
+    "ibc-root-beer": {
+      "name": "IBC Root Beer",
+      "en": "Iconic embossed glass-bottle root beer with creamy smoothness.",
+      "pl": "Kultowe piwo korzenne w tłoczonych szklanych butelkach."
+    },
+    "sprecher-root-beer": {
+      "name": "Sprecher Root Beer",
+      "en": "Fire-brewed Wisconsin craft root beer with raw Wisconsin honey.",
+      "pl": "Warzone ogniowo piwo korzenne z Wisconsin z surowym miodem."
+    },
+    "canada-dry-ginger-ale": {
+      "name": "Canada Dry Ginger Ale",
+      "en": "Crisp, light ginger ale made with real ginger.",
+      "pl": "Rześkie, lekkie ginger ale z prawdziwym imbirem."
+    },
+    "seagrams-ginger-ale": {
+      "name": "Seagram's Ginger Ale",
+      "en": "Smooth, classic golden ginger ale.",
+      "pl": "Łagodne, klasyczne złociste ginger ale."
+    },
+    "schweppes-ginger-ale": {
+      "name": "Schweppes Ginger Ale",
+      "en": "Effervescent, classy ginger ale with a dry finish.",
+      "pl": "Eleganckie, mocno musujące ginger ale o wytrawnym finiszu."
+    },
+    "vernors-ginger-ale": {
+      "name": "Vernors Ginger Ale",
+      "en": "Barrel-aged Detroit ginger soda with a bold, spicy kick.",
+      "pl": "Wyraziste, pikantne imbirowe napoje z Detroit leżakowane w beczkach."
+    },
+    "blenheim-ginger-ale": {
+      "name": "Blenheim Ginger Ale",
+      "en": "South Carolina's famously fiery, intensely spicy ginger ale.",
+      "pl": "Słynne, piekielnie pikantne ginger ale z Karoliny Południowej."
+    },
+    "pepsi-throwback": {
+      "name": "Pepsi Throwback",
+      "en": "Pepsi made with real sugar instead of HFCS.",
+      "pl": "Pepsi słodzona prawdziwym cukrem zamiast syropu HFCS."
+    },
+    "mountain-dew-throwback": {
+      "name": "Mountain Dew Throwback",
+      "en": "Real-sugar edition of Mountain Dew.",
+      "pl": "Wersja Mountain Dew na prawdziwym cukrze."
+    },
+    "hansens-natural": {
+      "name": "Hansen's Natural Soda (Mandarin Lime)",
+      "en": "Natural cane-sugar soda with crisp mandarin-lime flavor.",
+      "pl": "Naturalny napój na cukrze trzcinowym o smaku mandarynki z limonką."
+    },
+    "mexican-coca-cola": {
+      "name": "Mexican Coca-Cola",
+      "en": "Classic glass-bottle Coke made with pure cane sugar.",
+      "pl": "Klasyczna Coca-Cola w szkle słodzona czystym cukrem trzcinowym."
+    },
+    "jones-soda": {
+      "name": "Jones Soda",
+      "en": "Pure cane-sugar craft sodas in creative flavors and fan-photo bottles.",
+      "pl": "Rzemieślnicze napoje na cukrze trzcinowym w kultowych szklanych butelkach."
+    },
+    "boylan-bottling": {
+      "name": "Boylan Bottling Co.",
+      "en": "Heritage craft sodas made with cane sugar in embossed glass bottles.",
+      "pl": "Rzemieślnicze napoje w szklanych butelkach na cukrze trzcinowym."
+    },
+    "coca-cola-cherry": {
+      "name": "Coca-Cola Cherry",
+      "en": "Classic Coca-Cola infused with rich cherry flavor.",
+      "pl": "Klasyczna Coca-Cola z wyrazistą nutą wiśni."
+    },
+    "cherry-7up": {
+      "name": "Cherry 7UP",
+      "en": "Crisp lemon-lime soda with sweet cherry flavor.",
+      "pl": "Orzeźwiający 7UP z dodatkiem słodkiej wiśni."
+    },
+    "coca-cola-black-cherry-vanilla": {
+      "name": "Coca-Cola Black Cherry Vanilla",
+      "en": "Smooth blend of black cherry and creamy vanilla cola.",
+      "pl": "Połączenie czarnej wiśni i kremowej wanilii w coli."
+    },
+    "dr-pepper-cherry-vanilla": {
+      "name": "Dr Pepper Cherry Vanilla",
+      "en": "Dr Pepper enhanced with sweet cherry and vanilla notes.",
+      "pl": "Dr Pepper wzbogacony o nuty wiśni i wanilii."
+    },
+    "bubble-up": {
+      "name": "Bubble Up",
+      "en": "Vintage caffeine-free lemon-lime soda.",
+      "pl": "Klasyczny cytrynowo-limonkowy napój bez kofeiny."
+    },
+    "sprite": {
+      "name": "Sprite",
+      "en": "Crisp, clean, caffeine-free lemon-lime soda.",
+      "pl": "Rześki, czysty napój cytrynowo-limonkowy bez kofeiny."
+    },
+    "dr-browns-cel-ray": {
+      "name": "Dr. Brown's Cel-Ray",
+      "en": "Unique celery-seed flavored New York deli soda, caffeine-free.",
+      "pl": "Unikalny nowojorski napój o smaku nasion selera, bez kofeiny."
+    },
+    "sierra-mist": {
+      "name": "Sierra Mist",
+      "en": "Light, bubbly caffeine-free lemon-lime soda.",
+      "pl": "Lekki, gazowany napój cytrynowo-limonkowy bez kofeiny."
+    },
+    "seven-up": {
+      "name": "7UP",
+      "en": "The original crisp lemon-lime Uncola.",
+      "pl": "Oryginalny, rześki napój cytrynowo-limonkowy bez kofeiny."
+    },
+    "pepsi-blue": {
+      "name": "Pepsi Blue",
+      "en": "Bright blue berry-flavored cola beloved in the 2000s.",
+      "pl": "Jaskrawoniebieska jagodowa Pepsi z lat 2000."
+    },
+    "pibb-xtra": {
+      "name": "Pibb Xtra",
+      "en": "Bold spicy cherry soda with extra kick.",
+      "pl": "Wyrazisty, korzenno-wiśniowy napój gazowany."
+    },
+    "sunkist-aw-float": {
+      "name": "Sunkist / A&W Float",
+      "en": "Ready-to-drink orange or root beer ice cream float in a bottle.",
+      "pl": "Gotowy napój typu float (pomarańczowy lub root beer z nutą lodów)."
+    },
+    "mountain-dew": {
+      "name": "Mountain Dew",
+      "en": "Classic high-energy neon citrus soda.",
+      "pl": "Klasyczny, energetyczny cytrusowy Mountain Dew."
+    },
+    "stewarts-fountain-classics": {
+      "name": "Stewart's Fountain Classics",
+      "en": "Old-fashioned soda-fountain flavors: Cream Soda, Cherries 'n Cream, Orange 'n Cream, Root Beer.",
+      "pl": "Tradycyjne smaki jak z amerykańskiego baru mlecznego (Cream Soda, Orange 'n Cream, Root Beer)."
+    },
+    "coca-cola-classic": {
+      "name": "Coca-Cola Classic",
+      "en": "The world's most iconic original cola.",
+      "pl": "Najbardziej ikoniczna oryginalna cola na świecie."
+    },
+    "nehi": {
+      "name": "Nehi",
+      "en": "Nostalgic fruit-flavored sodas (Peach, Grape, Orange) from 1924.",
+      "pl": "Nostalgiczne napoje owocowe (brzoskwinia, winogrono, pomarańcza) z 1924 roku."
+    },
+    "rc-cola": {
+      "name": "RC Cola",
+      "en": "Royal Crown Cola — the classic third cola with retro charm.",
+      "pl": "Royal Crown Cola — klasyczna cola z klimatem dawnych lat."
+    },
+    "pepsi": {
+      "name": "Pepsi",
+      "en": "Sweet, bold classic cola.",
+      "pl": "Słodka, wyrazista klasyczna Pepsi."
+    },
+    "dr-pepper": {
+      "name": "Dr Pepper",
+      "en": "Unmistakable blend of 23 signature flavors.",
+      "pl": "Niepowtarzalna mieszanka 23 kultowych smaków."
+    },
+    "vanilla-coke": {
+      "name": "Vanilla Coke",
+      "en": "Coca-Cola smoothed out with rich vanilla flavor.",
+      "pl": "Coca-Cola z bogatą, łagodną nutą wanilii."
+    },
+    "aw-cream-soda": {
+      "name": "A&W Cream Soda",
+      "en": "Sweet, velvety vanilla cream soda.",
+      "pl": "Słodka, aksamitna waniliowa cream soda."
+    }
+  }
+}
