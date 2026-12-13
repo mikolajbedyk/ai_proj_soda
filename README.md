@@ -4,14 +4,14 @@ Regułowy system ekspercki zrealizowany w ramach laboratorium ze Sztucznej Intel
 
 ## Autorzy
 
-- *(Uzupełnij imię i nazwisko / numer indeksu)*
+- Mikołaj Bedyk (164112)
+- Paweł Cichecki (163953)
 
 ## Środowisko i wersje bibliotek
 
 - **Język:** Python `3.14.6`
 - **Silnik wnioskowania:** CLIPS poprzez bibliotekę `clipspy==1.0.6`
 - **Interfejs graficzny:** `tkinter` (biblioteka standardowa Pythona)
-- **Obsługa grafiki:** `pillow==13.0.0`
 - **Budowanie pliku wykonywalnego:** `pyinstaller==6.22.3`
 
 Pełna lista zależności znajduje się w pliku `requirements.txt`.
