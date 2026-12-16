@@ -1,14 +1,4 @@
-;;; ============================================================================
-;;; Soda Pop Expert System - Knowledge Base (CLIPS)
-;;; Based on: "What should I drink? Soda Pop Edition"
-;;;
-;;; Architecture compliance:
-;;; - All domain templates, symbols, and inference rules live strictly here.
-;;; - Zero UI text or hardcoded interface strings (stored in resources/texts.json).
-;;; - Zero if-then-else / loops operating on domain data (all decisions in LHS).
-;;; - Zero static drink database / deffacts (conclusions produced by rules).
-;;; - Zero artificial control facts or salience abuse (context-driven dialog).
-;;; ============================================================================
+; Baza wiedzy CLIPS
 
 (deftemplate user-answer
    (slot attribute (type SYMBOL))
@@ -23,19 +13,14 @@
    (slot drink (type SYMBOL))
    (slot category (type SYMBOL)))
 
-;;; ============================================================================
-;;; Cleanup rule: remove answered current-question once user-answer is asserted
-;;; ============================================================================
-
+; usuwa stare pytanie jak tylko pojawi sie odpowiedz
 (defrule clear-answered-question
    ?q <- (current-question (attribute ?attr))
    (user-answer (attribute ?attr))
    =>
    (retract ?q))
 
-;;; ============================================================================
-;;; QUESTION RULES (Context-driven dialog based on accumulated domain facts)
-;;; ============================================================================
+; --- pytania ---
 
 (defrule ask-in-mexico
    (not (user-answer (attribute in-mexico)))
@@ -70,7 +55,7 @@
               (allowed-values yes no)
               (selection-mode single))))
 
-;;; --- Diet branch ---
+; galaz dietetyczna
 
 (defrule ask-ostentatious
    (user-answer (attribute on-diet) (value yes))
@@ -95,7 +80,7 @@
               (allowed-values yes no)
               (selection-mode single))))
 
-;;; --- Non-diet branch ---
+; galaz bez diety
 
 (defrule ask-animated
    (user-answer (attribute on-diet) (value no))
@@ -264,7 +249,7 @@
               (allowed-values yes no)
               (selection-mode single))))
 
-;;; --- Root beer sub-branch ---
+; root beer
 
 (defrule ask-care-about-quality
    (user-answer (attribute want-root-beer) (value yes))
@@ -277,7 +262,7 @@
               (allowed-values yes no)
               (selection-mode single))))
 
-;;; --- Non-root-beer branch ---
+; reszta (bez root beer)
 
 (defrule ask-tummy-ache
    (user-answer (attribute tyler-perry) (value no))
@@ -303,7 +288,7 @@
               (allowed-values yes no)
               (selection-mode single))))
 
-;;; --- HFCS sub-branch ---
+; HFCS
 
 (defrule ask-care-about-taste
    (user-answer (attribute care-about-hfcs) (value yes))
@@ -316,7 +301,7 @@
               (allowed-values yes no)
               (selection-mode single))))
 
-;;; --- Standard soda branch ---
+; pozostale napoje
 
 (defrule ask-enjoy-cherry
    (user-answer (attribute tummy-ache) (value no))
@@ -378,9 +363,7 @@
               (allowed-values yes no)
               (selection-mode single))))
 
-;;; ============================================================================
-;;; RECOMMENDATION RULES (Production rules deriving final conclusions)
-;;; ============================================================================
+; --- rekomendacje ---
 
 (defrule recommend-mexico
    (user-answer (attribute in-mexico) (value yes))

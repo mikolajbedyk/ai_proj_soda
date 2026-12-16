@@ -1,5 +1,3 @@
-"""Entry point for the Soda Pop Rule-Based Expert System."""
-
 import tkinter as tk
 
 from app.engine import ExpertSystemEngine
@@ -14,7 +12,7 @@ def main() -> None:
     engine = ExpertSystemEngine(kb_path)
 
     root = tk.Tk()
-    ExpertSystemGUI(root=root, engine=engine, resources_path=texts_path, default_lang="pl")
+    ExpertSystemGUI(root=root, engine=engine, resources_path=texts_path)
     root.mainloop()
 
 

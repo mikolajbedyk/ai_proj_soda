@@ -1,34 +1,30 @@
-# What Should I Drink? — Soda Pop Edition (Regułowy System Ekspercki)
+# What Should I Drink? - Soda Pop Edition
 
-Regułowy system ekspercki zrealizowany w ramach laboratorium ze Sztucznej Inteligencji (Politechnika Poznańska), oparty na diagramie decyzyjnym *„What should I drink? Soda Pop Edition”*.
+System ekspercki w CLIPS zrealizowany na laboratoria ze Sztucznej Inteligencji (Politechnika Poznańska) na podstawie diagramu decyzyjnego "What should I drink? Soda Pop Edition".
 
 ## Autorzy
 
 - Mikołaj Bedyk (164112)
 - Paweł Cichecki (163953)
 
-## Środowisko i wersje bibliotek
+## Środowisko i biblioteki
 
-- **Język:** Python `3.14.6`
-- **Silnik wnioskowania:** CLIPS poprzez bibliotekę `clipspy==1.0.6`
-- **Interfejs graficzny:** `tkinter` (biblioteka standardowa Pythona)
-- **Budowanie pliku wykonywalnego:** `pyinstaller==6.22.3`
+- Python `3.14.6`
+- `clipspy==1.0.6` (CLIPS)
+- `tkinter` (biblioteka standardowa Pythona)
+- `pyinstaller==6.22.3`
 
-Pełna lista zależności znajduje się w pliku `requirements.txt`.
+Zależności są zapisane w pliku `requirements.txt`.
 
-## Architektura projektu
+## Struktura projektu
 
-Projekt zachowuje pełną separację trzech warstw systemu eksperckiego oraz zewnętrznych plików zasobowych:
-
-- **`knowledge_base/soda_advisor.clp`** — baza wiedzy i reguły produkcji w CLIPS:
-  - wszystkie decyzje przedmiotowe znajdują się wyłącznie w części warunkowej (LHS) reguł (brak `if-then-else`, brak pętli, brak `salience` i sztucznych faktów sterujących),
-  - wnioski końcowe (`recommendation`) powstają dynamicznie w wyniku odpalania reguł produkcji (brak statycznej bazy napojów w `deffacts`),
-  - dialog jest sterowany kontekstem zgromadzonych faktów przedmiotowych (`user-answer`).
-- **`resources/texts.json`** — zewnętrzny plik zasobowy (poza bazą wiedzy i poza kodem GUI) zawierający treści pytań, opcji, nazw i opisów napojów oraz etykiety interfejsu w dwóch wersjach językowych (**PL / EN**), powiązane z bazą wiedzy przez czytelne identyfikatory symboliczne.
-- **`app/engine.py`** — cienki wrapper łączący GUI z silnikiem `clipspy` (bez logiki i danych przedmiotowych).
-- **`app/gui.py`** — warstwa interfejsu graficznego (Tkinter) z naturalnymi kontrolkami wyboru (przyciski opcji `Radiobutton` / `Checkbutton`), obsługą cofania kroków, restartu oraz przełączania języka PL/EN w locie.
-- **`main.py`** — punkt uruchomieniowy aplikacji.
-- **`tests/test_knowledge_base.py`** — automatyczne testy przechodzące wszystkie 29 ścieżek decyzyjnych oraz sprawdzające zgodność pliku `.clp` z wymaganiami.
+- `knowledge_base/soda_advisor.clp` - baza wiedzy w CLIPS (szablony faktów i reguły zadające pytania oraz wyznaczające rekomendacje)
+- `resources/texts.json` - plik zasobowy z tekstami pytań, opcji, nazwami napojów i napisami interfejsu powiązanymi z symbolami z bazy wiedzy
+- `app/engine.py` - obsługa środowiska CLIPS (`clipspy`), dodawanie faktów i odczyt wniosków
+- `app/gui.py` - interfejs graficzny w Tkinterze (przyciski wyboru, cofanie kroków, restart)
+- `app/paths.py` - rozwiązywanie ścieżek do plików zasobowych (dla uruchomienia ze źródeł i z `.exe`)
+- `main.py` - uruchomienie aplikacji
+- `dist/SodaPopExpertSystem.exe` - skompilowana wersja wykonywalna
 
 ## Uruchomienie ze źródeł
 
@@ -39,16 +35,7 @@ pip install -r requirements.txt
 python main.py
 ```
 
-## Uruchomienie testów
-
-```powershell
-python tests/test_knowledge_base.py
-```
-
-## Plik wykonywalny (.exe)
-
-Gotowy plik wykonywalny znajduje się w katalogu `dist/SodaPopExpertSystem.exe`.
-Można go również zbudować samodzielnie poleceniem:
+## Budowanie pliku wykonywalnego
 
 ```powershell
 pyinstaller --noconfirm --onefile --windowed --name SodaPopExpertSystem --add-data "knowledge_base;knowledge_base" --add-data "resources;resources" --collect-all clips main.py

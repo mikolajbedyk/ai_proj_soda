@@ -1,5 +1,3 @@
-"""Exhaustive automated verification of the CLIPS knowledge base and resources."""
-
 import json
 from pathlib import Path
 import sys
@@ -14,9 +12,8 @@ TEXTS_PATH = ROOT / "resources" / "texts.json"
 
 
 def test_clp_compliance() -> None:
-    """Verify the CLIPS file obeys all course constraints (no if/loops/deffacts/salience)."""
+    # sprawdzamy czy w .clp nie ma zakazanych konstrukcji (if, petle, deffacts, salience)
     content = KB_PATH.read_text(encoding="utf-8")
-    # Strip comments
     code_lines = [line.split(";")[0] for line in content.splitlines()]
     code = "\n".join(code_lines).lower()
 
@@ -27,7 +24,7 @@ def test_clp_compliance() -> None:
 
 
 def test_exhaustive_decision_tree() -> None:
-    """DFS all paths in the CLIPS knowledge base and verify JSON resource coverage."""
+    # przechodzi DFSem wszystkie sciezki i sprawdza czy klucze zgadzaja sie z texts.json
     with open(TEXTS_PATH, "r", encoding="utf-8") as fh:
         texts = json.load(fh)
 
@@ -41,7 +38,6 @@ def test_exhaustive_decision_tree() -> None:
         for attr, val in path:
             engine.submit_answer(attr, [val])
 
-        # Verify at most 1 current-question fact exists
         q_facts = [
             f for f in engine._env.facts() if f.template.name == "current-question"
         ]
@@ -52,11 +48,8 @@ def test_exhaustive_decision_tree() -> None:
             for rec in recs:
                 visited_drinks.add(rec.drink)
                 visited_categories.add(rec.category)
-                assert rec.drink in texts["drinks"], f"Missing drink in texts.json: {rec.drink}"
-                assert rec.category in texts["categories"], f"Missing category: {rec.category}"
-                for lang in ("en", "pl"):
-                    assert texts["drinks"][rec.drink].get(lang), f"Missing {lang} desc for {rec.drink}"
-                    assert texts["categories"][rec.category].get(lang), f"Missing {lang} for {rec.category}"
+                assert texts["drinks"].get(rec.drink), f"Missing drink in texts.json: {rec.drink}"
+                assert texts["categories"].get(rec.category), f"Missing category: {rec.category}"
             leaf_paths.append((path, [r.drink for r in recs]))
             return
 
@@ -64,12 +57,10 @@ def test_exhaustive_decision_tree() -> None:
         q = engine.get_current_question()
         assert q is not None
         visited_questions.add(q.attribute)
-        assert q.attribute in texts["questions"], f"Missing question in texts.json: {q.attribute}"
-        for lang in ("en", "pl"):
-            assert texts["questions"][q.attribute].get(lang), f"Missing {lang} for question {q.attribute}"
+        assert texts["questions"].get(q.attribute), f"Missing question in texts.json: {q.attribute}"
 
         for val in q.allowed_values:
-            assert val in texts["options"], f"Missing option in texts.json: {val}"
+            assert texts["options"].get(val), f"Missing option in texts.json: {val}"
             dfs(path + [(q.attribute, val)])
 
     dfs([])
@@ -79,12 +70,11 @@ def test_exhaustive_decision_tree() -> None:
     print(
         f"[PASS] Exhaustive DFS: {len(visited_questions)} questions, "
         f"{len(leaf_paths)} leaf outcomes, {len(visited_drinks)} unique drinks, "
-        f"{len(visited_categories)} categories — all verified in EN & PL!"
+        f"{len(visited_categories)} categories verified!"
     )
 
 
 def test_back_and_reset() -> None:
-    """Verify go_back() and reset() preserve clean CLIPS state."""
     engine = ExpertSystemEngine(KB_PATH)
     q1 = engine.get_current_question()
     assert q1 is not None and q1.attribute == "in-mexico"
